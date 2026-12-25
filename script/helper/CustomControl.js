@@ -1,5 +1,5 @@
+import { button, div, input, label } from "fiorejs";
 import { Control, DomEvent } from "leaflet";
-import { button, div, input, label } from "../html.js";
 /**  @import {  type Map  } from "leaflet"; */
 
 export class CustomControl extends Control {
@@ -10,15 +10,8 @@ export class CustomControl extends Control {
    * @override
    */
   onAdd(_map) {
-    this.container = div({
-      attributes: {
-        // "aria-label": "Custom Control",
-        onclick: (e) => {
-          e.stopPropagation();
-          console.log("Abort event triggered!", e);
-        },
-      },
-      props: {
+    this.container = div
+      .props({
         title: "Title",
         className: "leaflet-bar leaflet-control custom-control",
         style: {
@@ -27,27 +20,19 @@ export class CustomControl extends Control {
           background: "white",
           padding: "5px",
         },
-      },
-      children: [
-        label({
-          props: {
-            htmlFor: "test",
-          },
-          children: "Test Label",
-        }),
-        input({
-          props: {
-            type: "text",
-            placeholder: "Enter text",
-            required: true,
-          },
-        }),
-        // div({ children: "Custom Control" }),
-        button({
-          props: {
-            className: "leaflet-control-button",
-          },
-          event: {
+      })
+      .on({
+        click: (e) => {
+          e.stopPropagation();
+          console.log("Abort event triggered!", e);
+        },
+      })
+      .create([
+        label.props({ htmlFor: "test" }).create("Test Label"),
+        input.props({ type: "text", placeholder: "Enter text", required: true }).create(),
+        button
+          .props({ className: "leaflet-control-button" })
+          .on({
             click: (e) => {
               e.stopPropagation();
               console.log("Button clicked!", e);
@@ -56,11 +41,9 @@ export class CustomControl extends Control {
               e.stopPropagation();
               console.log("Button double-clicked!", e);
             },
-          },
-          children: "Click",
-        }),
-      ],
-    });
+          })
+          .create("Click"),
+      ]);
 
     DomEvent.disableScrollPropagation(this.container);
     DomEvent.disableClickPropagation(this.container);

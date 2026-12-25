@@ -1,8 +1,9 @@
+import { div, h3, img, option, p, select } from "fiorejs";
 import L, { Icon, Map, Marker, Point, Polyline, TileLayer } from "leaflet";
 import { CustomCSR } from "./helper/CustomCSR.js";
 import { CustomControl } from "./helper/CustomControl.js";
 import { MAP_EXTENT, MAP_MAX_ZOOM, MAP_ZOOM_MIN, TILE_SERVER_URL } from "./config.js";
-import { assert, fetchData } from "./util.js";
+import { fetchData } from "./util.js";
 
 async function initializeMap() {
   const map = new Map("map", {
@@ -51,8 +52,7 @@ async function initializeMap() {
       ev.originalEvent.preventDefault();
       
       setTimeout(() => {
-        const el = L.DomUtil.create("div", "popup-content");
-        el.innerHTML = `<h3>Marker Position</h3><p>Latitude:`;
+        const el = div.props({ className: "popup-content" }).create([h3("Marker Position"), p("Latitude:")]);
         mk.bindPopup(el).openPopup();
       });
     });
@@ -86,35 +86,17 @@ async function loadIcons() {
   /** @type {{name: string, link: string}[]} */
   const s = await fetchData("assets/data/icons.json");
 
-  const container = document.getElementById("info");
+  const preview = img();
+  const iconSelect = select
+    .props({ id: "icon-select", title: "Select Icon" })
+    .on({
+      change: (event) => {
+        preview.src = event.currentTarget.selectedOptions[0]?.getAttribute("data-link") || "";
+      },
+    })
+    .create(s.map((icon) => option.props({ value: icon.name }).attrs({ "data-link": icon.link }).create(icon.name)));
 
-  const select = document.createElement("select");
-  select.id = "icon-select";
-  select.title = "Select Icon";
-
-  const img = document.createElement("img");
-  s.map((icon) => {
-    const option = document.createElement("option");
-    option.value = icon.name;
-    option.text = icon.name;
-    option.setAttribute("data-link", icon.link);
-
-    select.appendChild(option);
-  });
-
-  select.addEventListener("change", (event) => {
-    const item = event.currentTarget;
-
-    assert(item instanceof HTMLSelectElement);
-
-    const selectedOption = select.options[item.selectedIndex];
-
-    assert(selectedOption instanceof HTMLOptionElement);
-    img.src = selectedOption.getAttribute("data-link") || "";
-  });
-
-  container?.appendChild(select);
-  container?.appendChild(img);
+  document.getElementById("info")?.append(iconSelect, preview);
 
   return Object.freeze(
     Object.fromEntries(
