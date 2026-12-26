@@ -1,0 +1,10 @@
+[
+  {"id":"charm_notches_charm_notch_after_defeating_grimm","name":"Charm Notch (after defeating Grimm)","coordinates":[185.6,102.01]},
+  {"id":"charm_notches_charm_notch","name":"Charm Notch","coordinates":[138.6,92.65]},
+  {"id":"charm_notches_charm_notch_2","name":"Charm Notch","coordinates":[145.96,78.44]},
+  {"id":"charm_notches_charm_notch_3","name":"Charm Notch","coordinates":[134.45,218.45]},
+  {"id":"charm_notches_charm_notch_requires_5_charms_and_120_geo","name":"Charm Notch (requires 5 charms and 120 Geo)","coordinates":[154.9,147.59]},
+  {"id":"charm_notches_charm_notch_requires_10_charms_and_500_geo","name":"Charm Notch (requires 10 charms and 500 Geo)","coordinates":[154.9,147.59]},
+  {"id":"charm_notches_charm_notch_requires_18_charms_and_900_geo","name":"Charm Notch (requires 18 charms and 900 Geo)","coordinates":[154.9,147.59]},
+  {"id":"charm_notches_charm_notch_requires_25_charms_and_1_400_geo","name":"Charm Notch (requires 25 charms and 1,400 Geo)","coordinates":[154.9,147.59]}
+]

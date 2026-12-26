@@ -1,0 +1,7 @@
+[
+  {"id":"tram_stations_tram","name":"Tram","coordinates":[89.45,83.52]},
+  {"id":"tram_stations_tram_2","name":"Tram","coordinates":[89.55,150.9]},
+  {"id":"tram_stations_tram_3","name":"Tram","coordinates":[89.46,189.79]},
+  {"id":"tram_stations_tram_4","name":"Tram","coordinates":[158.63,142.67]},
+  {"id":"tram_stations_tram_5","name":"Tram","coordinates":[158.01,167.29]}
+]

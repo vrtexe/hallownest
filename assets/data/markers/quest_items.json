@@ -1,0 +1,16 @@
+[
+  {"id":"quest_items_save_cloth","name":"Save Cloth","coordinates":[88.77,132.71]},
+  {"id":"quest_items_summon_grimm_troupe","name":"Summon Grimm Troupe","coordinates":[183.09,51.81]},
+  {"id":"quest_items_delicate_flower_quest_start","name":"Delicate Flower Quest (Start)","coordinates":[157.18,203.79]},
+  {"id":"quest_items_delicate_flower_quest_end","name":"Delicate Flower Quest (End)","coordinates":[135.01,27.85]},
+  {"id":"quest_items_rescue_sly","name":"Rescue Sly","coordinates":[153.94,141.36]},
+  {"id":"quest_items_grimmkin_nightmare","name":"Grimmkin Nightmare","coordinates":[107.56,80.64]},
+  {"id":"quest_items_grimmkin_novice","name":"Grimmkin Novice","coordinates":[158.12,50.23]},
+  {"id":"quest_items_grimmkin_master","name":"Grimmkin Master","coordinates":[178.34,80.5]},
+  {"id":"quest_items_grimmkin_novice_2","name":"Grimmkin Novice","coordinates":[183.1,127.45]},
+  {"id":"quest_items_grimmkin_master_2","name":"Grimmkin Master","coordinates":[156.2,179.13]},
+  {"id":"quest_items_grimmkin_master_3","name":"Grimmkin Master","coordinates":[106.81,211.06]},
+  {"id":"quest_items_grimmkin_nightmare_2","name":"Grimmkin Nightmare","coordinates":[97.51,207.98]},
+  {"id":"quest_items_grimmkin_nightmare_3","name":"Grimmkin Nightmare","coordinates":[92.71,157]},
+  {"id":"quest_items_grimmkin_novice_3","name":"Grimmkin Novice","coordinates":[137.84,123.34]}
+]

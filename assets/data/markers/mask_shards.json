@@ -1,0 +1,18 @@
+[
+  {"id":"mask_shards_mask_shard_requires_1500_essences","name":"Mask Shard (requires 1500 Essences)","coordinates":[164.34,189.53]},
+  {"id":"mask_shards_mask_shard_for_150_geo","name":"Mask Shard (for 150 Geo)","coordinates":[182.29,101.71]},
+  {"id":"mask_shards_mask_shard_for_500_geo","name":"Mask Shard (for 500 Geo)","coordinates":[182.29,101.71]},
+  {"id":"mask_shards_mask_shard_requires_having_rescued_bretta","name":"Mask Shard (requires having rescued Bretta)","coordinates":[182.19,105.73]},
+  {"id":"mask_shards_mask_shard","name":"Mask Shard","coordinates":[188.4,158.3]},
+  {"id":"mask_shards_mask_shard_2","name":"Mask Shard","coordinates":[157.18,203.79]},
+  {"id":"mask_shards_mask_shard_3","name":"Mask Shard","coordinates":[94.99,215.76]},
+  {"id":"mask_shards_mask_shard_4","name":"Mask Shard","coordinates":[105.41,115.07]},
+  {"id":"mask_shards_mask_shard_5","name":"Mask Shard","coordinates":[159.12,109.99]},
+  {"id":"mask_shards_mask_shard_6","name":"Mask Shard","coordinates":[162.02,94.95]},
+  {"id":"mask_shards_mask_shard_7","name":"Mask Shard","coordinates":[151.2,85.63]},
+  {"id":"mask_shards_mask_shard_8","name":"Mask Shard","coordinates":[102.24,79.41]},
+  {"id":"mask_shards_mask_shard_9","name":"Mask Shard","coordinates":[129.79,74.91]},
+  {"id":"mask_shards_mask_shard_requires_5_46_grubs","name":"Mask Shard (requires 5/46 Grubs)","coordinates":[173.83,94.26]},
+  {"id":"mask_shards_mask_shard_requires_shopkeepers_key_and_800_geo","name":"Mask Shard (requires Shopkeeper's Key and 800 Geo)","coordinates":[182.29,101.71]},
+  {"id":"mask_shards_mask_shard_requires_shopkeepers_key_and_1_500_geo","name":"Mask Shard (requires Shopkeeper's Key and 1,500 Geo)","coordinates":[182.29,101.71]}
+]

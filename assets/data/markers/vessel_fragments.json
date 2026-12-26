@@ -1,0 +1,11 @@
+[
+  {"id":"vessel_fragments_vessel_fragment_for_550_geo","name":"Vessel Fragment (for 550 Geo)","coordinates":[182.29,101.71]},
+  {"id":"vessel_fragments_vessel_fragment_requires_shopkeepers_key_and_900_geo","name":"Vessel Fragment (requires Shopkeeper's Key and 900 Geo)","coordinates":[182.29,101.71]},
+  {"id":"vessel_fragments_vessel_fragment_requires_700_essences","name":"Vessel Fragment (requires 700 Essences)","coordinates":[164.34,189.53]},
+  {"id":"vessel_fragments_vessel_fragment","name":"Vessel Fragment","coordinates":[197.3,39.46]},
+  {"id":"vessel_fragments_vessel_fragment_2","name":"Vessel Fragment","coordinates":[152.23,41.91]},
+  {"id":"vessel_fragments_vessel_fragment_3","name":"Vessel Fragment","coordinates":[94.54,86.43]},
+  {"id":"vessel_fragments_vessel_fragment_for_3_000_geo","name":"Vessel Fragment (for 3,000 Geo)","coordinates":[85.08,151.18]},
+  {"id":"vessel_fragments_vessel_fragment_4","name":"Vessel Fragment","coordinates":[154.43,104.25]},
+  {"id":"vessel_fragments_vessel_fragment_5","name":"Vessel Fragment","coordinates":[123.15,193.85]}
+]

@@ -1,0 +1,13 @@
+[
+  {"id":"stag_stations_stag_nest","name":"Stag Nest","coordinates":[197.29,33.28]},
+  {"id":"stag_stations_queens_garden","name":"Queen's Garden","coordinates":[132.56,30.27]},
+  {"id":"stag_stations_distant_village","name":"Distant Village","coordinates":[101.95,12.05]},
+  {"id":"stag_stations_greenpath","name":"Greenpath","coordinates":[169.92,31.63]},
+  {"id":"stag_stations_hidden_station","name":"Hidden Station","coordinates":[81.81,174.41]},
+  {"id":"stag_stations_kings_station","name":"King's Station","coordinates":[113.24,194.09]},
+  {"id":"stag_stations_resting_grounds","name":"Resting Grounds","coordinates":[162.01,198.61]},
+  {"id":"stag_stations_forgotten_crossroads","name":"Forgotten Crossroads","coordinates":[160.32,124.86]},
+  {"id":"stag_stations_queens_station","name":"Queen's Station","coordinates":[127.48,68.47]},
+  {"id":"stag_stations_dirtmouth","name":"Dirtmouth","coordinates":[177.06,105.65]},
+  {"id":"stag_stations_city_storerooms","name":"City Storerooms","coordinates":[138.55,133.37]}
+]

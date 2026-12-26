@@ -1,0 +1,19 @@
+[
+  {"id":"hallownest_seals_hallownest_seal","name":"Hallownest Seal","coordinates":[157.43,44.28]},
+  {"id":"hallownest_seals_hallownest_seal_2","name":"Hallownest Seal","coordinates":[135.99,86.02]},
+  {"id":"hallownest_seals_hallownest_seal_3","name":"Hallownest Seal","coordinates":[129.4,69.96]},
+  {"id":"hallownest_seals_hallownest_seal_4","name":"Hallownest Seal","coordinates":[111.13,95.45]},
+  {"id":"hallownest_seals_hallownest_seal_5","name":"Hallownest Seal","coordinates":[147.7,86.8]},
+  {"id":"hallownest_seals_hallownest_seal_6","name":"Hallownest Seal","coordinates":[175.28,106.4]},
+  {"id":"hallownest_seals_hallownest_seal_7","name":"Hallownest Seal","coordinates":[144.49,56.81]},
+  {"id":"hallownest_seals_hallownest_seal_8","name":"Hallownest Seal","coordinates":[135.76,163.84]},
+  {"id":"hallownest_seals_hallownest_seal_9","name":"Hallownest Seal","coordinates":[135.58,140.15]},
+  {"id":"hallownest_seals_hallownest_seal_10","name":"Hallownest Seal","coordinates":[116.43,134.89]},
+  {"id":"hallownest_seals_hallownest_seal_11","name":"Hallownest Seal","coordinates":[114.62,191.95]},
+  {"id":"hallownest_seals_hallownest_seal_12","name":"Hallownest Seal","coordinates":[155.12,193.94]},
+  {"id":"hallownest_seals_hallownest_seal_13","name":"Hallownest Seal","coordinates":[108.65,8.14]},
+  {"id":"hallownest_seals_hallownest_seal_14","name":"Hallownest Seal","coordinates":[136.79,11.83]},
+  {"id":"hallownest_seals_hallownest_seal_15","name":"Hallownest Seal","coordinates":[107.36,72.68]},
+  {"id":"hallownest_seals_hallownest_seal_requires_23_46_grubs","name":"Hallownest Seal (requires 23/46 Grubs)","coordinates":[173.83,94.26]},
+  {"id":"hallownest_seals_hallownest_seal_at_100_essences","name":"Hallownest Seal (at 100 Essences)","coordinates":[164.34,189.53]}
+]

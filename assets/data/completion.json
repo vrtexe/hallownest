@@ -1,0 +1,1067 @@
+{
+  "sources": {
+    "wiki-121021": {
+      "title": "Completion (Hollow Knight), revision 121021",
+      "url": "https://hollowknight.fandom.com/wiki/Completion_(Hollow_Knight)?oldid=121021",
+      "read": "2026-12-26"
+    }
+  },
+  "unmapped": [
+    {
+      "id": "trial_of_the_warrior",
+      "name": "Trial of the Warrior",
+      "group": "Colosseum of Fools"
+    },
+    {
+      "id": "trial_of_the_conqueror",
+      "name": "Trial of the Conqueror",
+      "group": "Colosseum of Fools"
+    },
+    {
+      "id": "trial_of_the_fool",
+      "name": "Trial of the Fool",
+      "group": "Colosseum of Fools"
+    },
+    {
+      "id": "carefree_melody",
+      "name": "Carefree Melody",
+      "category": "charms"
+    },
+    {
+      "id": "banishment",
+      "name": "Banishment",
+      "group": "The Grimm Troupe"
+    }
+  ],
+  "entries": [
+    {
+      "id": "hornet_protector",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_hornet"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "hornet_sentinel",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_hornet_2"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "broken_vessel",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_broken_vessel"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "brooding_mawlek",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_brooding_mawlek"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "the_collector",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_the_collector"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dung_defender",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_dung_defender"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "false_knight",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_false_knight"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "gruz_mother",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_gruz_mother"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "mantis_lords",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_mantis_lords"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nosk",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_nosk"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "soul_master",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_soul_master"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "traitor_lord",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_traitor_lord"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "uumuu",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_uumuu"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "watcher_knight",
+      "group": "Bosses",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_watcher_knight"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "wayward_compass",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_wayward_compass_for_220_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "gathering_swarm",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_gathering_swarm_for_300_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "stalwart_shell",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_stalwart_shell_for_200_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "soul_catcher",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_soul_catcher"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "shaman_stone",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_shaman_stone_for_220_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "soul_eater",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_soul_eater"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dashmaster",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_dashmaster"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "thorns_of_agony",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_thorns_of_agony"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "fury_of_the_fallen",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_fury_of_the_fallen"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "spell_twister",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_spell_twister"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "steady_body",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_steady_body_for_120_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "heavy_blow",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_heavy_blow_requires_shopkeepers_key_and_350_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "quick_slash",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_quick_slash"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "longnail",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_longnail_for_300_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "mark_of_pride",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_mark_of_pride"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "baldur_shell",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_baldur_shell"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "flukenest",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_flukenest"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "defenders_crest",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_defenders_crest"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "glowing_womb",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_glowing_womb"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "quick_focus",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_quick_focus_for_800_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "deep_focus",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_deep_focus"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "lifeblood_heart",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_lifeblood_heart_for_250_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "lifeblood_core",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_lifeblood_core"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "jonis_blessing",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_jonis_blessing"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "grubsong",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_grubsong_requires_46_46_grubs"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "grubberflys_elegy",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_grubberflys_elegy_requires_10_46_grubs"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "hiveblood",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_hiveblood"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "spore_shroom",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_spore_shroom"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "sharp_shadow",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_sharp_shadow"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "shape_of_unn",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_shape_of_unn"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nailmasters_glory",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_nailmasters_glory"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dream_wielder",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_dream_wielder_requires_300_essences"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "fragile_or_unbreakable_heart",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_fragile_heart_for_350_geo",
+        "charms_unbreakable_heart_for_12_000_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "fragile_or_unbreakable_greed",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_fragile_greed_for_250_geo",
+        "charms_unbreakable_greed_for_9_000_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "fragile_or_unbreakable_strength",
+      "group": "Charms",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_fragile_strength_for_600_geo",
+        "charms_unbreakable_strength_for_15_000_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "kingsoul",
+      "group": "Charms",
+      "weight": 1,
+      "need": 2,
+      "items": [
+        "charms_kingsoul_queens_fragment",
+        "charms_kingsoul_kings_fragment"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "trial_of_the_warrior",
+      "group": "Colosseum of Fools",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "trial_of_the_warrior"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "trial_of_the_conqueror",
+      "group": "Colosseum of Fools",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "trial_of_the_conqueror"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "trial_of_the_fool",
+      "group": "Colosseum of Fools",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "trial_of_the_fool"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dreamer_herrah_the_beast",
+      "group": "Dreamers",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_dreamer_herrah_the_beast"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dreamer_lurien_the_watcher",
+      "group": "Dreamers",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_dreamer_lurien_the_watcher"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dreamer_monomon_the_teacher",
+      "group": "Dreamers",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_dreamer_monomon_the_teacher"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dream_nail",
+      "group": "Dream Nail and Essence",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_dream_nail"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "awoken_dream_nail",
+      "group": "Dream Nail and Essence",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_awoken_dream_nail_requires_1800_essences"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "seers_final_words",
+      "group": "Dream Nail and Essence",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_achievement_ascension_requires_2400_essences"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "crystal_heart",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_crystal_heart"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "ismas_tear",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_ismas_tear"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "kings_brand",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_kings_brand"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "mantis_claw",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_mantis_claw"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "monarch_wings",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_monarch_wings"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "mothwing_cloak",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_mothwing_cloak"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "shade_cloak",
+      "group": "Equipment",
+      "weight": 2,
+      "need": 1,
+      "items": [
+        "abilities_shade_cloak"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "mask_shards",
+      "group": "Mask Shards",
+      "weight": 4,
+      "need": 16,
+      "items": [
+        "mask_shards_mask_shard_requires_1500_essences",
+        "mask_shards_mask_shard_for_150_geo",
+        "mask_shards_mask_shard_for_500_geo",
+        "mask_shards_mask_shard_requires_having_rescued_bretta",
+        "mask_shards_mask_shard",
+        "mask_shards_mask_shard_2",
+        "mask_shards_mask_shard_3",
+        "mask_shards_mask_shard_4",
+        "mask_shards_mask_shard_5",
+        "mask_shards_mask_shard_6",
+        "mask_shards_mask_shard_7",
+        "mask_shards_mask_shard_8",
+        "mask_shards_mask_shard_9",
+        "mask_shards_mask_shard_requires_5_46_grubs",
+        "mask_shards_mask_shard_requires_shopkeepers_key_and_800_geo",
+        "mask_shards_mask_shard_requires_shopkeepers_key_and_1_500_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "cyclone_slash",
+      "group": "Nail Arts",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_cyclone_slash"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dash_slash",
+      "group": "Nail Arts",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_dash_slash_for_800_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "great_slash",
+      "group": "Nail Arts",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_great_slash"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nail_upgrade_1",
+      "group": "Nail Upgrades",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "nail_upgrades_nail_upgrade_1_for_250_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nail_upgrade_2",
+      "group": "Nail Upgrades",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "nail_upgrades_nail_upgrade_2_for_800_geo_and_x1_pale_ore"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nail_upgrade_3",
+      "group": "Nail Upgrades",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "nail_upgrades_nail_upgrade_3_for_2_000_geo_and_x2_pale_ore"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nail_upgrade_4",
+      "group": "Nail Upgrades",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "nail_upgrades_nail_upgrade_4_for_4_000_geo_and_x3_pale_ore"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "howling_wraiths",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_howling_wrairths"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "desolate_dive",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_desolate_dive"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "descending_dark",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_descending_dark"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "abyss_shriek",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_abyss_shriek"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "vengeful_spirit",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_vengeful_spirit"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "shade_soul",
+      "group": "Spells",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_shade_soul"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "vessel_fragments",
+      "group": "Vessel Fragments",
+      "weight": 3,
+      "need": 9,
+      "items": [
+        "vessel_fragments_vessel_fragment_for_550_geo",
+        "vessel_fragments_vessel_fragment_requires_shopkeepers_key_and_900_geo",
+        "vessel_fragments_vessel_fragment_requires_700_essences",
+        "vessel_fragments_vessel_fragment",
+        "vessel_fragments_vessel_fragment_2",
+        "vessel_fragments_vessel_fragment_3",
+        "vessel_fragments_vessel_fragment_for_3_000_geo",
+        "vessel_fragments_vessel_fragment_4",
+        "vessel_fragments_vessel_fragment_5"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "elder_hu",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_elder_hu"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "galien",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_galien"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "gorb",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_gorb"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "markoth",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_markoth"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "marmu",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_marmu"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "no_eyes",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_no_eyes"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "xero",
+      "group": "Warrior Dreams",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_xero"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "dreamshield",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_dreamshield"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "grimmchild_or_carefree_melody",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_grimmchild",
+        "carefree_melody"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "sprintmaster",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_sprintmaster_shell_requires_shopkeepers_key_and_400_geo"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "weaversong",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "charms_weaversong"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "grimm",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_grimm"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "nightmare_king_grimm_or_banishment",
+      "group": "The Grimm Troupe",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_nightmare_king_grimm",
+        "banishment"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "hive_knight",
+      "group": "Lifeblood",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "bosses_hive_knight"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "god_tuner",
+      "group": "Godmaster",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "abilities_god_tuner"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "pantheon_of_the_master",
+      "group": "Godmaster",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "godhome_pantheon_of_the_master"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "pantheon_of_the_artist",
+      "group": "Godmaster",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "godhome_pantheon_of_the_artist"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "pantheon_of_the_sage",
+      "group": "Godmaster",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "godhome_pantheon_of_the_sage"
+      ],
+      "source": "wiki-121021"
+    },
+    {
+      "id": "pantheon_of_the_knight",
+      "group": "Godmaster",
+      "weight": 1,
+      "need": 1,
+      "items": [
+        "godhome_pantheon_of_the_knight"
+      ],
+      "source": "wiki-121021"
+    }
+  ]
+}
