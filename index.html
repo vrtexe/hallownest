@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8" />
     <title>Hallownest</title>
     <link rel="icon" href="data:," />
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, minimum-scale=1.0,maximum-scale=1.0, user-scalable=0"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0e1a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-5q8lm5dqSwj0ITRoiruJr/IhWFMBd3zzqF8Qd0+6W9U='; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
     <script type="importmap">
       {
         "imports": {
@@ -17,11 +19,35 @@
         }
       }
     </script>
-    <script src="script/index.js" type="module" defer></script>
-    <link onkeyup="" href="style/index.css" rel="stylesheet" />
+    <script src="script/index.js" type="module"></script>
+    <link href="style/index.css" rel="stylesheet" />
   </head>
   <body>
-    <div id="map"></div>
-    <!-- <div id="info"></div> -->
+    <a class="hk-skip-link" href="#map">Skip to map</a>
+    <nav id="panel-links" class="hk-links" aria-label="Panels" hidden>
+      <a id="link-completion" href="#completion" hidden>Completion</a>
+      <a id="link-sections" href="#sections" hidden>Sections</a>
+      <a id="link-plans" href="#plans" hidden>Plans</a>
+    </nav>
+    <section id="panel" class="hk-panel" aria-labelledby="panel-name" hidden>
+      <header class="hk-panel-header">
+        <h2 id="panel-name"></h2>
+        <button id="panel-size" class="hk-panel-size" type="button">Expand</button>
+        <button id="panel-close" type="button">Close panel</button>
+      </header>
+      <div id="panel-completion" class="hk-panel-content" hidden></div>
+      <div id="panel-sections" class="hk-panel-content" hidden></div>
+      <div id="panel-plans" class="hk-panel-content" hidden></div>
+    </section>
+    <section class="hk-map-area" aria-label="Map">
+      <div id="notices" class="hk-notices"></div>
+      <p id="map-status" class="hk-map-status">Loading map…</p>
+      <div id="map"></div>
+      <p class="hk-credit">
+        <a href="https://www.maptiler.com/engine/" rel="noopener noreferrer">Rendered with MapTiler Engine</a>,
+        non-commercial use only
+      </p>
+    </section>
+    <div id="announcements" class="hk-visually-hidden" aria-live="polite"></div>
   </body>
 </html>

@@ -1,131 +1,160 @@
-import { div, h3, img, option, p, select } from "fiorejs";
-import L, { Icon, Map, Marker, Point, Polyline, TileLayer } from "leaflet";
-import { CustomCSR } from "./helper/CustomCSR.js";
-import { CustomControl } from "./helper/CustomControl.js";
+import { Control, LatLngBounds, Map as LeafletMap, Point, TileLayer } from "leaflet";
 import { MAP_EXTENT, MAP_MAX_ZOOM, MAP_ZOOM_MIN, TILE_SERVER_URL } from "./config.js";
-import { fetchData } from "./util.js";
+import * as checkpoints from "./features/checkpoints.js";
+import * as completion from "./features/completion.js";
+import * as lines from "./features/lines.js";
+import * as markers from "./features/markers.js";
+import * as plans from "./features/plans.js";
+import * as sections from "./features/sections.js";
+import * as transfer from "./features/transfer.js";
+import { CustomCSR } from "./helper/CustomCSR.js";
+import { createStore } from "./rules/store.js";
+import { createShell } from "./shell.js";
 
-const MAP_BOUNDS = new L.LatLngBounds(
+/**
+ * @import { StoreStorage } from "./rules/store.js"
+ * @import { App, Shell } from "./types.d.ts"
+ */
+
+/** The features in their order of start, with the names that a notice uses. */
+const FEATURES = [
+  { name: "Markers", init: markers.init },
+  { name: "Completion", init: completion.init },
+  { name: "Sections", init: sections.init },
+  { name: "Plans", init: plans.init },
+  { name: "Checkpoints", init: checkpoints.init },
+  { name: "Lines", init: lines.init },
+  { name: "Export and import", init: transfer.init },
+];
+
+const MAP_BOUNDS = new LatLngBounds(
   CustomCSR.unproject(new Point(MAP_EXTENT[2], MAP_EXTENT[3])),
   CustomCSR.unproject(new Point(MAP_EXTENT[0], MAP_EXTENT[1])),
 );
 
-async function initializeMap() {
-  const map = new Map("map", {
+const shell = createShell(document);
+const map = createMap();
+const store = createStore(findStorage(), createTabId());
+addEventListener("storage", (event) => store.handleStorageEvent(event));
+startFeatures({ map, store, shell });
+// A panel that a feature opened has made the map smaller. The tiles come last, so none is requested twice.
+map.invalidateSize();
+map.fitBounds(MAP_BOUNDS, { animate: false });
+addTiles(map, shell);
+
+function createMap() {
+  const animated = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const map = new LeafletMap("map", {
     maxZoom: MAP_MAX_ZOOM,
     minZoom: MAP_ZOOM_MIN,
     crs: CustomCSR,
+    // Leaflet writes attributions as HTML, so the credit is part of the page.
+    attributionControl: false,
     zoomControl: false,
+    zoomAnimation: animated,
+    fadeAnimation: animated,
+    markerZoomAnimation: animated,
+    inertia: animated,
   });
+  if (!animated) {
+    // Leaflet has no option for this, and a subclass of the map would run its init hooks twice.
+    const panBy = map.panBy.bind(map);
+    /** @type {LeafletMap["panBy"]} */
+    map.panBy = (offset, options) => panBy(offset, { ...options, animate: false });
+  }
 
-  createDefaultTileLayer().addTo(map);
+  // A click hides the outline until a key reaches `window`, and Leaflet stops the arrow and zoom keys before that.
+  map.getContainer().addEventListener("keydown", () => map.getContainer().style.outlineStyle = "");
 
+  new Control.Zoom({ position: "topright" }).addTo(map);
+  for (const pane of ["hk-sections", "hk-lines", "hk-section-names", "hk-checkpoints"]) map.createPane(pane);
   map.fitBounds(MAP_BOUNDS);
+  return map;
+}
 
-  // L.DomEvent.on()
+/**
+ * The storage of the browser, or an empty one that refuses writes when the browser blocks it.
+ *
+ * @returns {StoreStorage}
+ */
+function findStorage() {
+  let storage;
+  try {
+    storage = localStorage;
+  } catch {
+    storage = { length: 0, key: () => null, getItem: () => null, setItem: refuseWrite, removeItem: refuseWrite };
+  }
+  return storage;
+}
 
-  // document.querySelector('#map').style.backgroundColor = '#000000';
+function refuseWrite() {
+  throw new Error("The browser blocks storage");
+}
 
-  const icons = await loadIcons();
-  console.log("Loading icons...");
+function createTabId() {
+  // Not `randomUUID`, which a page opened over the local network does not have.
+  return Array.from(crypto.getRandomValues(new Uint8Array(6)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
-  map.on("click", (e) => {
-    console.log("Clicked at: ", e.latlng);
+/** @param {App} app */
+function startFeatures(app) {
+  const failed = [];
+  for (const { name, init } of FEATURES) {
+    try {
+      init(app);
+    } catch (error) {
+      console.error(error);
+      failed.push(name);
+    }
+  }
+  if (failed.length === 0) return;
 
-    // assert(e.latlng.lng);
-    // assert(e.latlng.lat);
+  app.shell.notify({
+    id: "feature-failed",
+    kind: "error",
+    text: `Some parts of the page did not start: ${failed.join(", ")}. The rest still works. ` +
+      "Reload the page to try again.",
+  });
+}
 
-    const mk = new Marker([e.latlng.lat, e.latlng.lng], {
-      icon: Object.values(icons)[Math.floor(Math.random() * Object.values(icons).length)],
-      draggable: true,
-    }).addTo(map);
+/**
+ * @param {LeafletMap} map
+ * @param {Shell} shell
+ */
+function addTiles(map, shell) {
+  const tiles = new TileLayer(TILE_SERVER_URL, {
+    minZoom: MAP_ZOOM_MIN,
+    maxZoom: MAP_MAX_ZOOM,
+    noWrap: true,
+    bounds: MAP_BOUNDS,
+  });
+  let hasFailed = false;
+  // "Dismiss" does not tell the page, so a later loading round shows the notice again.
+  let isReported = false;
+  let solve = () => {};
 
-    mk.on("click", (ev) => {
-      ev.originalEvent.stopPropagation();
-      ev.originalEvent.preventDefault();
-
-      setTimeout(() => {
-        const el = div.props({ className: "popup-content" }).create([h3("Marker Position"), p("Latitude:")]);
-        mk.bindPopup(el).openPopup();
-      });
+  tiles.once("load", () => document.getElementById("map-status")?.setAttribute("hidden", ""));
+  tiles.on("loading", () => isReported = false);
+  tiles.on("load", () => {
+    if (!hasFailed) solve();
+  });
+  tiles.on("tileerror", () => {
+    hasFailed = true;
+    if (isReported) return;
+    isReported = true;
+    solve = shell.notify({
+      id: "tiles",
+      kind: "error",
+      text: "Parts of the map did not load. Your progress and plans still work.",
+      actions: [{ label: "Try again", run: retry }],
     });
   });
 
-  // map.eachLayer((layer) => {
-  //   console.log("Layer: ", layer.openTooltip([0, 0]));
-  // });
+  function retry() {
+    hasFailed = false;
+    isReported = false;
+    tiles.redraw();
+  }
 
-  const c = new CustomControl({ position: "topleft" }).addTo(map);
-
-  // new
-  console.log("Map initialized", c);
-  new Marker([150, 150]).addTo(map);
-  new Marker([150, 150]).addTo(map);
-  new Marker([150, 150]).addTo(map);
-  map.eachLayer((layer) => {
-    console.log("Layer: ", layer);
-  });
-
-  new L.FeatureGroup([new Marker([0, 0]), new Marker([0, 0]), new Polyline([[0, 0], [1, 1]])])
-    .bindPopup("Hello world!")
-    .on("click", (e) => {
-      alert("Clicked on a member of the group!");
-      console.log(e);
-    })
-    .addTo(map);
+  tiles.addTo(map);
 }
-
-async function loadIcons() {
-  /** @type {{name: string, link: string}[]} */
-  const s = await fetchData("assets/data/icons.json");
-
-  const preview = img();
-  const iconSelect = select
-    .props({ id: "icon-select", title: "Select Icon" })
-    .on({
-      change: (event) => {
-        preview.src = event.currentTarget.selectedOptions[0]?.getAttribute("data-link") || "";
-      },
-    })
-    .create(s.map((icon) => option.props({ value: icon.name }).attrs({ "data-link": icon.link }).create(icon.name)));
-
-  document.getElementById("info")?.append(iconSelect, preview);
-
-  return Object.freeze(
-    Object.fromEntries(
-      s.map((icon) => [
-        icon.name,
-        new Icon({
-          iconUrl: icon.link,
-          iconSize: [36, 36],
-          iconAnchor: [18, 18],
-          className: "hk-icon",
-        }),
-      ]),
-    ),
-  );
-}
-
-// element {
-// 	background-color: #14152b;
-// 	border-radius: 1000px;
-// 	aspect-ratio: 1/1;
-// 	height: 36px;
-// 	border: 2px solid #585b6d;
-// 	box-shadow: 0px 0 0 1px white, 0px 0px 4px 0 #000;
-// 	padding: 3px;
-// 	width: 36px;
-// }
-
-function createDefaultTileLayer() {
-  return new TileLayer(TILE_SERVER_URL, {
-    minZoom: MAP_ZOOM_MIN,
-    maxZoom: MAP_MAX_ZOOM,
-    attribution: "",
-    noWrap: true,
-    tms: false,
-    bounds: MAP_BOUNDS,
-  });
-}
-
-initializeMap();

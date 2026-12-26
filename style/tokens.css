@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+
+  --hk-bg-deep: #0d0e1a;
+  --hk-bg: #14152b;
+  --hk-bg-surface: #1a1b2e;
+  --hk-bg-elevated: #222340;
+  --hk-text: #c8ccd4;
+  --hk-text-muted: #8b8fa3;
+  /* Decoration only, too dark for text. */
+  --hk-text-dim: #585b6d;
+  --hk-gold: #d4a017;
+  --hk-accent: #5b6ee1;
+  --hk-accent-hover: #7080f0;
+  --hk-green: #7cbb4a;
+  --hk-danger: #e05050;
+  /* Dividers only, too dark for the outline of a control. */
+  --hk-border: #2a2b3d;
+  --hk-border-light: #3a3b50;
+
+  --hk-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --hk-font-map: Georgia, "Times New Roman", serif;
+  --hk-size-s: 0.75rem;
+  --hk-size-m: 0.875rem;
+  --hk-size-l: 1.125rem;
+  --hk-size-xl: 1.75rem;
+
+  --hk-space-1: 0.25rem;
+  --hk-space-2: 0.5rem;
+  --hk-space-3: 0.75rem;
+  --hk-space-4: 1rem;
+  --hk-space-5: 1.5rem;
+
+  --hk-radius: 0.25rem;
+  --hk-time: 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hk-time: 0ms ease-out;
+  }
+}

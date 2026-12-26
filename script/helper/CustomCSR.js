@@ -1,7 +1,7 @@
-import L, { Transformation } from "leaflet";
+import { CRS, Transformation } from "leaflet";
 import { MAP_MIN_RESOLUTION, TILE_EXTENT } from "../config.js";
 
-export class CustomCSR extends L.CRS.Simple {
+export class CustomCSR extends CRS.Simple {
   /** @override */
   static transformation = new Transformation(1, -TILE_EXTENT[0], -1, TILE_EXTENT[3]);
 

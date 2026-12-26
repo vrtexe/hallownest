@@ -11,10 +11,14 @@ export function assert(condition, message) {
 }
 
 /**
+ * Fetch a JSON file. Rejects when the response is not OK.
+ *
  * @template T
  * @param {string} link
  * @returns {Promise<T>}
  */
 export async function fetchData(link) {
-  return await fetch(link).then((response) => response.json());
+  const response = await fetch(link);
+  if (!response.ok) throw new Error(`${link} did not load (status ${response.status})`);
+  return await response.json();
 }

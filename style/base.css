@@ -1,0 +1,520 @@
+/* Page */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--hk-bg-deep);
+  color: var(--hk-text);
+  font: var(--hk-size-m) / 1.5 var(--hk-font);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--hk-text-muted) var(--hk-bg);
+}
+
+::selection {
+  background: var(--hk-accent-hover);
+  color: var(--hk-bg-deep);
+}
+
+.hk-visually-hidden,
+.hk-skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hk-skip-link {
+  position: absolute;
+  top: var(--hk-space-2);
+  left: var(--hk-space-2);
+  z-index: 4;
+  padding: var(--hk-space-2) var(--hk-space-3);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg);
+}
+
+/* Controls */
+
+a {
+  color: var(--hk-accent-hover);
+  text-underline-offset: 0.2em;
+  transition: color var(--hk-time);
+}
+
+a:hover {
+  color: var(--hk-text);
+}
+
+button,
+input,
+select {
+  border: 1px solid var(--hk-text-muted);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg-deep);
+  color: var(--hk-text);
+  font: inherit;
+  transition: background-color var(--hk-time), color var(--hk-time);
+}
+
+button,
+select,
+input:not([type="checkbox"], [type="radio"]) {
+  min-height: 2.25rem;
+  padding: var(--hk-space-1) var(--hk-space-3);
+}
+
+button,
+select,
+summary,
+input:is([type="checkbox"], [type="radio"]) {
+  cursor: pointer;
+}
+
+button {
+  background: var(--hk-bg-surface);
+}
+
+input:is([type="checkbox"], [type="radio"]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--hk-text);
+}
+
+:is(button, select, summary):hover,
+input:hover {
+  background: var(--hk-bg-elevated);
+}
+
+:is(button, select, summary):active {
+  background: var(--hk-bg-deep);
+}
+
+.hk-primary {
+  border-color: var(--hk-accent-hover);
+  background: var(--hk-accent-hover);
+  color: var(--hk-bg-deep);
+}
+
+.hk-danger {
+  border-color: var(--hk-danger);
+  background: var(--hk-danger);
+  color: var(--hk-bg-deep);
+}
+
+.hk-primary:hover {
+  background: color-mix(in srgb, var(--hk-accent-hover), white 15%);
+}
+
+.hk-danger:hover {
+  background: color-mix(in srgb, var(--hk-danger), white 15%);
+}
+
+:is(.hk-primary, .hk-danger):active {
+  background: var(--hk-bg-deep);
+  color: var(--hk-text);
+}
+
+:is(button, input, select):disabled {
+  border-style: dashed;
+  background: transparent;
+  color: var(--hk-text-muted);
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hk-text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--hk-bg-deep);
+}
+
+dialog {
+  max-width: min(28rem, calc(100vw - 2 * var(--hk-space-4)));
+  padding: var(--hk-space-5);
+  border: 1px solid var(--hk-border-light);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg);
+  color: var(--hk-text);
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--hk-bg-deep), transparent 30%);
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: var(--hk-space-2);
+  border: 1px solid var(--hk-text-muted);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg-deep);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--hk-bg-deep);
+}
+
+progress::-webkit-progress-value {
+  background: var(--hk-gold);
+}
+
+progress::-moz-progress-bar {
+  background: var(--hk-gold);
+}
+
+@media (max-width: 599.98px) {
+  /* Phones zoom in on a focused field with smaller text. */
+  input,
+  select {
+    font-size: 1rem;
+  }
+}
+
+@media (pointer: coarse) {
+  button,
+  select,
+  input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+
+  input:is([type="checkbox"], [type="radio"]) {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+/* Layout: links and panel lie over the map, and from 1024 px an open panel has a column of its own. */
+
+body {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 320px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.hk-links {
+  grid-area: 1 / 1;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 var(--hk-space-1);
+  background: var(--hk-bg);
+}
+
+.hk-links a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--hk-space-3);
+  color: var(--hk-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hk-links a:hover {
+  background: var(--hk-bg-surface);
+  color: var(--hk-text);
+}
+
+.hk-links a:active {
+  background: var(--hk-bg-deep);
+}
+
+.hk-links a[aria-current] {
+  color: var(--hk-text);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.4em;
+}
+
+.hk-links a:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.hk-panel {
+  grid-area: 2 / 1;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--hk-bg);
+  transition: height var(--hk-time);
+}
+
+.hk-panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hk-space-2);
+  padding: var(--hk-space-2) var(--hk-space-4);
+  border-block: 1px solid var(--hk-border);
+}
+
+.hk-panel-header h2 {
+  flex: 1;
+  margin: 0;
+  font: var(--hk-size-l) / 1.25 var(--hk-font-map);
+}
+
+.hk-panel-size {
+  display: none;
+}
+
+.hk-panel-content {
+  flex: 1;
+  min-height: 0;
+  padding: var(--hk-space-4);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+
+.hk-panel-content > * + * {
+  margin-top: var(--hk-space-5);
+}
+
+.hk-map-area {
+  grid-area: 1 / 1 / -1 / -1;
+  position: relative;
+}
+
+@media (min-width: 600px) {
+  .hk-links:not([hidden]) ~ .hk-map-area > .hk-notices {
+    left: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hk-panel:not([hidden]) ~ .hk-map-area {
+    grid-column-start: 2;
+  }
+
+  .hk-panel:not([hidden]) ~ .hk-map-area > .hk-notices {
+    left: 0;
+  }
+}
+
+@media (max-width: 599.98px) {
+  body {
+    --hk-links-height: calc(2.75rem + env(safe-area-inset-bottom));
+    --hk-sheet-height: 45dvh;
+    --hk-sheet-strip: 56px;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  .hk-map-area {
+    grid-area: 1 / 1;
+  }
+
+  .hk-links {
+    grid-area: 2 / 1;
+    z-index: 3;
+    flex-wrap: nowrap;
+    height: var(--hk-links-height);
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: auto;
+  }
+
+  .hk-panel {
+    grid-area: 1 / 1 / -1 / -1;
+    align-self: end;
+    height: var(--hk-sheet-height);
+    padding-bottom: var(--hk-links-height);
+  }
+
+  .hk-panel.hk-expanded {
+    height: calc(100dvh - var(--hk-sheet-strip));
+  }
+
+  .hk-panel-size {
+    display: block;
+  }
+
+  .hk-panel:not([hidden]) ~ .hk-map-area > .hk-credit {
+    bottom: calc(var(--hk-sheet-height) - var(--hk-links-height));
+  }
+
+  .hk-panel.hk-expanded:not([hidden]) ~ .hk-map-area :is(.hk-credit, .leaflet-control-container) {
+    visibility: hidden;
+  }
+
+  /* The notice line ends where the open sheet begins and scrolls inside that height. */
+  .hk-panel:not([hidden]) ~ .hk-map-area > .hk-notices {
+    max-height: calc(100dvh - var(--hk-sheet-height));
+  }
+
+  .hk-panel.hk-expanded:not([hidden]) ~ .hk-map-area > .hk-notices {
+    max-height: var(--hk-sheet-strip);
+  }
+}
+
+/* Map area */
+
+#map {
+  height: 100%;
+  /* Keeps the z-indexes of Leaflet below the notices. */
+  isolation: isolate;
+  background: var(--hk-bg-deep);
+  font: inherit;
+}
+
+#map:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+/* The panes of Leaflet paint over the outline of the map, so the ring is drawn above them.
+   Leaflet sets `outline-style: none` inline on a click, which must hide this ring too. */
+.hk-map-area:has(#map:focus-visible:not([style*="outline-style: none"]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  outline: 2px solid var(--hk-text);
+  outline-offset: -2px;
+  pointer-events: none;
+}
+
+.hk-map-status,
+.hk-credit {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  background: var(--hk-bg-deep);
+  color: var(--hk-text-muted);
+}
+
+.hk-map-status {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  padding: var(--hk-space-2) var(--hk-space-3);
+  border-radius: var(--hk-radius);
+  pointer-events: none;
+}
+
+.hk-credit {
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--hk-space-2);
+  font-size: var(--hk-size-s);
+}
+
+/* Zoom buttons. The extra class outranks `.leaflet-touch .leaflet-bar a`. */
+
+#map .leaflet-bar {
+  border: 1px solid var(--hk-text-muted);
+  border-radius: var(--hk-radius);
+  box-shadow: none;
+}
+
+#map .leaflet-bar a {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: var(--hk-border-light);
+  background: var(--hk-bg-surface);
+  color: var(--hk-text);
+  font: 1.375rem / 2.25rem var(--hk-font);
+  text-indent: 0;
+  transition: background-color var(--hk-time);
+}
+
+#map .leaflet-bar a:hover {
+  background: var(--hk-bg-elevated);
+}
+
+#map .leaflet-bar a:active {
+  background: var(--hk-bg-deep);
+}
+
+#map .leaflet-bar a:focus-visible {
+  position: relative;
+}
+
+#map .leaflet-bar a.leaflet-disabled {
+  background: var(--hk-bg-deep);
+  color: var(--hk-text-muted);
+}
+
+@media (pointer: coarse) {
+  #map .leaflet-bar a {
+    width: 2.75rem;
+    height: 2.75rem;
+    line-height: 2.75rem;
+  }
+}
+
+/* Map panes, between the panes of Leaflet: tiles 200, markers 600, popup 700. */
+
+.leaflet-hk-sections-pane {
+  z-index: 410;
+}
+
+.leaflet-hk-lines-pane {
+  z-index: 420;
+}
+
+.leaflet-hk-section-names-pane {
+  z-index: 610;
+  pointer-events: none;
+}
+
+.leaflet-hk-checkpoints-pane {
+  z-index: 620;
+}
+
+/* Notices */
+
+.hk-notices {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Leaves the zoom buttons free. */
+  right: 4rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hk-space-2);
+  max-height: 100%;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+.hk-notices:not(:empty) {
+  padding: var(--hk-space-2);
+}
+
+.hk-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hk-space-2);
+  width: fit-content;
+  max-width: 48rem;
+  padding: var(--hk-space-2) var(--hk-space-3);
+  border: 1px solid var(--hk-border-light);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg);
+  pointer-events: auto;
+}
+
+.hk-notice[role="alert"] {
+  border-color: var(--hk-danger);
+}
+
+.hk-notice p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
