@@ -1,1 +1,5 @@
 /* The active plan and its actions. */
+
+.hk-plans select {
+  width: 100%;
+}
