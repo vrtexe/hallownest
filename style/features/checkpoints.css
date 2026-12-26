@@ -1,1 +1,35 @@
 /* Checkpoint rows and pins. */
+
+.hk-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--hk-accent-hover);
+  color: var(--hk-bg-deep);
+  font-weight: 600;
+}
+
+/* The shape is an inner element, because Leaflet places the outer one with a transform. */
+#map .hk-pin > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 2px solid var(--hk-bg-deep);
+  border-radius: 50% 50% 50% 0;
+  background: var(--hk-accent-hover);
+  color: var(--hk-bg-deep);
+  font: 700 var(--hk-size-s) / 1 var(--hk-font);
+  rotate: -45deg;
+}
+
+#map .hk-pin > span > span {
+  rotate: 45deg;
+}
+
+#map .hk-pin-selected > span {
+  border-color: var(--hk-text);
+}
