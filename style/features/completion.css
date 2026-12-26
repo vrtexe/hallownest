@@ -1,1 +1,82 @@
 /* Game completion and the checklist. */
+
+.hk-figure-value {
+  color: var(--hk-gold);
+  font: var(--hk-size-xl) / 1.25 var(--hk-font-map);
+}
+
+.hk-group {
+  border-top: 1px solid var(--hk-border);
+}
+
+.hk-checklist > .hk-group {
+  margin-top: 0;
+}
+
+.hk-checklist > h3:not(:first-child) {
+  margin-top: var(--hk-space-5);
+}
+
+.hk-group summary {
+  display: flex;
+  align-items: center;
+  gap: var(--hk-space-3);
+  min-height: 2.75rem;
+  padding: 0 var(--hk-space-2);
+}
+
+.hk-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.hk-group summary::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--hk-text-muted);
+  border-width: 0 2px 2px 0;
+  rotate: -45deg;
+  transition: rotate var(--hk-time);
+}
+
+.hk-group[open] summary::before {
+  rotate: 45deg;
+}
+
+.hk-group summary img {
+  object-fit: contain;
+}
+
+.hk-group-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.hk-group .hk-rows {
+  padding: 0 var(--hk-space-2) var(--hk-space-3);
+}
+
+/* Rows outside the view are not laid out: one group has 245 of them. */
+.hk-group .hk-rows > li {
+  padding: var(--hk-space-1) 0;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 4.5rem;
+}
+
+.hk-row-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--hk-space-3);
+  padding-left: 2rem;
+}
+
+.hk-link {
+  margin-left: auto;
+  padding-inline: var(--hk-space-1);
+  border-color: transparent;
+  background: transparent;
+  color: var(--hk-accent-hover);
+}
