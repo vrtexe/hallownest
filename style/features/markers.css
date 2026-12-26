@@ -1,1 +1,90 @@
-/* Markers, stacks and the marker popup. */
+/* Markers, stacks and the marker popup. The id outranks the styles of Leaflet. */
+
+#map .hk-marker {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--hk-ring, var(--hk-text));
+  border-radius: 50%;
+  background: var(--hk-bg-deep);
+  color: var(--hk-text);
+  font: 600 var(--hk-size-s) / 1 var(--hk-font);
+}
+
+#map .hk-marker img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+#map .hk-marker:hover {
+  background: var(--hk-bg-elevated);
+}
+
+#map .hk-stack {
+  border-radius: var(--hk-radius);
+}
+
+/* Done is the check mark, not only the colour. */
+#map .hk-marker.hk-done {
+  border-color: var(--hk-green);
+}
+
+#map .hk-marker.hk-done > * {
+  opacity: 0.4;
+}
+
+#map .hk-marker.hk-done::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--hk-green) url("../../assets/icons/check.svg") center / 10px no-repeat;
+}
+
+#map .leaflet-popup-content-wrapper,
+#map .leaflet-popup-tip {
+  border: 1px solid var(--hk-border-light);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg);
+  box-shadow: none;
+  color: var(--hk-text);
+}
+
+#map .leaflet-popup-content {
+  margin: var(--hk-space-3) var(--hk-space-4);
+  font: inherit;
+}
+
+#map .leaflet-popup-content h3 {
+  padding-right: var(--hk-space-5);
+}
+
+#map .leaflet-popup-close-button {
+  top: 0;
+  right: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--hk-text);
+  font: 1.25rem / 2.25rem var(--hk-font);
+}
+
+.hk-stack-items {
+  max-height: 14rem;
+  margin: var(--hk-space-2) 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+
+.hk-stack-items li {
+  padding: var(--hk-space-1) 0;
+  border-top: 1px solid var(--hk-border);
+}
+
+.hk-stack-items p {
+  padding-left: 2rem;
+}
