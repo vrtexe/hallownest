@@ -1,1 +1,36 @@
 /* Section rows and their outlines on the map. */
+
+.hk-section-list .hk-check {
+  padding: var(--hk-space-2) 0;
+}
+
+.hk-section-list .hk-row-name span {
+  display: block;
+}
+
+#map .hk-section-shape {
+  fill: var(--hk-text);
+  fill-opacity: 0.08;
+  stroke: var(--hk-text);
+}
+
+#map .hk-section-title {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  text-shadow: 0 0 3px var(--hk-bg-deep), 0 0 3px var(--hk-bg-deep), 0 0 6px var(--hk-bg-deep);
+}
+
+#map .hk-section-title span {
+  display: block;
+}
+
+.hk-section-name {
+  color: var(--hk-text);
+  font: var(--hk-size-l) / 1.25 var(--hk-font-map);
+}
+
+.hk-section-share {
+  color: var(--hk-text);
+  font: var(--hk-size-s) / 1.25 var(--hk-font);
+}
