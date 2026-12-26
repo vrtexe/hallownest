@@ -196,6 +196,114 @@ progress::-moz-progress-bar {
   }
 }
 
+/* Shared parts of the panels and popups */
+
+.hk-panel h3,
+.hk-popup h3 {
+  margin: 0;
+  font: var(--hk-size-l) / 1.25 var(--hk-font-map);
+}
+
+.hk-panel-content p,
+.hk-popup p {
+  margin: 0;
+}
+
+.hk-panel-content > section > * + * {
+  margin-top: var(--hk-space-3);
+}
+
+.hk-muted {
+  color: var(--hk-text-muted);
+}
+
+.hk-count {
+  color: var(--hk-text-muted);
+  white-space: nowrap;
+}
+
+.hk-effect {
+  color: var(--hk-gold);
+}
+
+.hk-actions,
+.hk-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hk-space-2);
+}
+
+.hk-check {
+  display: flex;
+  align-items: center;
+  gap: var(--hk-space-3);
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+
+.hk-check input {
+  flex: none;
+}
+
+.hk-field-error {
+  color: color-mix(in srgb, var(--hk-danger), white 30%);
+}
+
+.hk-field-error:empty {
+  display: none;
+}
+
+.hk-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hk-space-2);
+}
+
+.hk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hk-rows > li {
+  border-top: 1px solid var(--hk-border);
+}
+
+.hk-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The button that opens the actions of a checkpoint or a line. */
+.hk-row-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hk-space-3);
+  width: 100%;
+  border-color: transparent;
+  background: transparent;
+  text-align: start;
+}
+
+.hk-rows > .hk-selected {
+  display: grid;
+  gap: var(--hk-space-3);
+  padding-bottom: var(--hk-space-3);
+}
+
+.hk-selected > .hk-row-head {
+  background: var(--hk-bg-elevated);
+}
+
+@media (pointer: coarse) {
+  .hk-check {
+    min-height: 2.75rem;
+  }
+}
+
 /* Layout: links and panel lie over the map, and from 1024 px an open panel has a column of its own. */
 
 body {
@@ -342,11 +450,7 @@ body {
     display: block;
   }
 
-  .hk-panel:not([hidden]) ~ .hk-map-area > .hk-credit {
-    bottom: calc(var(--hk-sheet-height) - var(--hk-links-height));
-  }
-
-  .hk-panel.hk-expanded:not([hidden]) ~ .hk-map-area :is(.hk-credit, .leaflet-control-container) {
+  .hk-panel.hk-expanded:not([hidden]) ~ .hk-map-area .leaflet-control-container {
     visibility: hidden;
   }
 
@@ -387,29 +491,18 @@ body {
   pointer-events: none;
 }
 
-.hk-map-status,
-.hk-credit {
+.hk-map-status {
   position: absolute;
   z-index: 1;
   margin: 0;
   background: var(--hk-bg-deep);
   color: var(--hk-text-muted);
-}
-
-.hk-map-status {
   top: 50%;
   left: 50%;
   translate: -50% -50%;
   padding: var(--hk-space-2) var(--hk-space-3);
   border-radius: var(--hk-radius);
   pointer-events: none;
-}
-
-.hk-credit {
-  right: 0;
-  bottom: 0;
-  padding: 0 var(--hk-space-2);
-  font-size: var(--hk-size-s);
 }
 
 /* Zoom buttons. The extra class outranks `.leaflet-touch .leaflet-bar a`. */
