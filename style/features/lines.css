@@ -1,1 +1,47 @@
 /* Line rows and the lines on the map. */
+
+#map .hk-line {
+  stroke: var(--hk-accent-hover);
+  stroke-opacity: 1;
+}
+
+#map .hk-line-edge {
+  stroke: var(--hk-bg-deep);
+  stroke-opacity: 1;
+}
+
+#map .hk-line-target {
+  stroke-opacity: 0;
+}
+
+#map .hk-line-start {
+  fill: var(--hk-accent-hover);
+  fill-opacity: 1;
+  stroke: var(--hk-bg-deep);
+}
+
+/* The box is the size of the target, the dot inside is what is seen. */
+#map .hk-handle {
+  display: grid;
+  place-items: center;
+}
+
+#map .hk-handle::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--hk-bg-deep);
+  border-radius: 50%;
+  background: var(--hk-text);
+}
+
+.hk-points {
+  padding-left: var(--hk-space-4);
+}
+
+.hk-points > li {
+  display: flex;
+  align-items: center;
+  gap: var(--hk-space-2);
+  padding: var(--hk-space-1) 0;
+}
