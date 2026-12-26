@@ -1,1 +1,10 @@
 /* Confirm dialog. */
+
+.hk-confirm p {
+  margin: 0 0 var(--hk-space-5);
+  overflow-wrap: anywhere;
+}
+
+.hk-confirm .hk-actions {
+  justify-content: flex-end;
+}

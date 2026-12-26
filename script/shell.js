@@ -126,7 +126,7 @@ export function createShell(document) {
     const element = div
       .props({ className: "hk-notice", role: isMessage ? null : "alert" })
       .create([
-        p(text),
+        p.create(text),
         ...actions.map(({ label, run }) => button.props({ type: "button" }).on({ click: () => run() }).create(label)),
         ...isMessage ? [] : [button.props({ type: "button" }).on({ click: remove }).create("Dismiss")],
       ]);

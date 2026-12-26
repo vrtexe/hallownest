@@ -1,1 +1,14 @@
 /* Editable name. */
+
+.hk-field {
+  display: grid;
+  gap: var(--hk-space-1);
+}
+
+.hk-field input {
+  width: 100%;
+}
+
+.hk-field input[aria-invalid="true"] {
+  border-color: var(--hk-danger);
+}

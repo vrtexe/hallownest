@@ -1,1 +1,55 @@
 /* Placement mode on the map. */
+
+.hk-placement {
+  position: absolute;
+  bottom: var(--hk-space-4);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hk-space-2) var(--hk-space-3);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--hk-space-2));
+  padding: var(--hk-space-3) var(--hk-space-4);
+  border: 1px solid var(--hk-border-light);
+  border-radius: var(--hk-radius);
+  background: var(--hk-bg);
+  translate: -50%;
+}
+
+.hk-placement p {
+  margin: 0;
+}
+
+#map.hk-placing {
+  cursor: crosshair;
+}
+
+/* A click on a marker, a pin or a line places a point as well. */
+#map.hk-placing .leaflet-pane .leaflet-interactive {
+  pointer-events: none;
+}
+
+/* The place that "Place here" takes. */
+#map.hk-placing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 900;
+  width: 33px;
+  height: 33px;
+  margin: auto;
+  background:
+    linear-gradient(var(--hk-text), var(--hk-text)) center / 1px 100% no-repeat,
+    linear-gradient(var(--hk-text), var(--hk-text)) center / 100% 1px no-repeat;
+  filter: drop-shadow(0 0 1px var(--hk-bg-deep)) drop-shadow(0 0 1px var(--hk-bg-deep));
+  pointer-events: none;
+}
+
+@media (max-width: 1023.98px) {
+  .hk-is-placing :is(.hk-panel, .hk-links) {
+    visibility: hidden;
+  }
+}

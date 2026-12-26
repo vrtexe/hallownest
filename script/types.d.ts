@@ -121,4 +121,58 @@ export type Shell = {
 
 export type Store = ReturnType<typeof import("./rules/store.js").createStore>;
 
-export type App = { map: LeafletMap; store: Store; shell: Shell };
+export type LoadState = "loading" | "loaded" | "failed";
+
+/** An item as the page shows it: repeated names have a number. */
+export type CatalogueItem = {
+  id: string;
+  name: string;
+  /** The name of its category or checklist group. */
+  group: string;
+  category?: Category | string;
+  /** Missing for an item without a marker. */
+  coordinates?: Coordinates;
+};
+
+/** A group of the checklist: a category, or a group of counted items without a marker. */
+export type CatalogueGroup = {
+  id: string;
+  name: string;
+  icon?: string;
+  color?: string;
+  trackable?: boolean;
+  state: LoadState;
+  items: CatalogueItem[];
+};
+
+/**
+ * Why saved data changed: by the player, by another tab, by another tab that saved first, or because another tab
+ * deleted the active plan.
+ */
+export type SaveEvent = { reason: "changed" | "updated" | "refused" | "active-deleted" };
+
+/** What the notices about saving need from the progress and from the plans. */
+export type SavedState = {
+  subscribe(listener: (event: SaveEvent) => void): void;
+  hasUnsaved(): boolean;
+  retry(): void;
+  /** The stored texts that could not be read. */
+  unreadable(): string[];
+  /** Remove what could not be read. */
+  startEmpty(): void;
+};
+
+export type Catalogue = ReturnType<typeof import("./catalogue.js").createCatalogue>;
+export type Progress = ReturnType<typeof import("./rules/progress.js").createProgress>;
+export type Plans = ReturnType<typeof import("./rules/plans.js").createPlans>;
+
+export type App = {
+  map: LeafletMap;
+  store: Store;
+  shell: Shell;
+  catalogue: Catalogue;
+  progress: Progress;
+  plans: Plans;
+  /** Centre an item on the map and open its popup. Set by the markers feature. */
+  showItem(id: string): void;
+};

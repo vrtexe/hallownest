@@ -1,4 +1,5 @@
 import { Control, LatLngBounds, Map as LeafletMap, Point, TileLayer } from "leaflet";
+import { createCatalogue } from "./catalogue.js";
 import { MAP_EXTENT, MAP_MAX_ZOOM, MAP_ZOOM_MIN, TILE_SERVER_URL } from "./config.js";
 import * as checkpoints from "./features/checkpoints.js";
 import * as completion from "./features/completion.js";
@@ -8,8 +9,12 @@ import * as plans from "./features/plans.js";
 import * as sections from "./features/sections.js";
 import * as transfer from "./features/transfer.js";
 import { CustomCSR } from "./helper/CustomCSR.js";
+import { createPlans } from "./rules/plans.js";
+import { createProgress } from "./rules/progress.js";
+import { createId } from "./rules/records.js";
 import { createStore } from "./rules/store.js";
 import { createShell } from "./shell.js";
+import { watchSaving } from "./ui/save-notices.js";
 
 /**
  * @import { StoreStorage } from "./rules/store.js"
@@ -34,9 +39,12 @@ const MAP_BOUNDS = new LatLngBounds(
 
 const shell = createShell(document);
 const map = createMap();
-const store = createStore(findStorage(), createTabId());
+const storage = findStorage();
+const store = createStore(storage, createId());
+const saved = { progress: createProgress(store), plans: createPlans(store, storage) };
 addEventListener("storage", (event) => store.handleStorageEvent(event));
-startFeatures({ map, store, shell });
+watchSaving(shell, saved);
+startFeatures({ map, store, shell, catalogue: createCatalogue(), ...saved, showItem() {} });
 // A panel that a feature opened has made the map smaller. The tiles come last, so none is requested twice.
 map.invalidateSize();
 map.fitBounds(MAP_BOUNDS, { animate: false });
@@ -48,7 +56,6 @@ function createMap() {
     maxZoom: MAP_MAX_ZOOM,
     minZoom: MAP_ZOOM_MIN,
     crs: CustomCSR,
-    // Leaflet writes attributions as HTML, so the credit is part of the page.
     attributionControl: false,
     zoomControl: false,
     zoomAnimation: animated,
@@ -89,11 +96,6 @@ function findStorage() {
 
 function refuseWrite() {
   throw new Error("The browser blocks storage");
-}
-
-function createTabId() {
-  // Not `randomUUID`, which a page opened over the local network does not have.
-  return Array.from(crypto.getRandomValues(new Uint8Array(6)), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
 /** @param {App} app */
