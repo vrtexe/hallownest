@@ -5,6 +5,11 @@ import { CustomControl } from "./helper/CustomControl.js";
 import { MAP_EXTENT, MAP_MAX_ZOOM, MAP_ZOOM_MIN, TILE_SERVER_URL } from "./config.js";
 import { fetchData } from "./util.js";
 
+const MAP_BOUNDS = new L.LatLngBounds(
+  CustomCSR.unproject(new Point(MAP_EXTENT[2], MAP_EXTENT[3])),
+  CustomCSR.unproject(new Point(MAP_EXTENT[0], MAP_EXTENT[1])),
+);
+
 async function initializeMap() {
   const map = new Map("map", {
     maxZoom: MAP_MAX_ZOOM,
@@ -15,23 +20,11 @@ async function initializeMap() {
 
   createDefaultTileLayer().addTo(map);
 
-  map.fitBounds(
-    new L.LatLngBounds(
-      CustomCSR.unproject(new Point(MAP_EXTENT[2], MAP_EXTENT[3])),
-      CustomCSR.unproject(new Point(MAP_EXTENT[0], MAP_EXTENT[1])),
-    ),
-  );
+  map.fitBounds(MAP_BOUNDS);
 
   // L.DomEvent.on()
 
   // document.querySelector('#map').style.backgroundColor = '#000000';
-
-  const geo = new Icon({
-    iconUrl: "assets/markers/Geo.webp",
-    iconSize: [32, 32],
-    iconAnchor: [16, 16],
-    className: "icon-geo",
-  });
 
   const icons = await loadIcons();
   console.log("Loading icons...");
@@ -50,7 +43,7 @@ async function initializeMap() {
     mk.on("click", (ev) => {
       ev.originalEvent.stopPropagation();
       ev.originalEvent.preventDefault();
-      
+
       setTimeout(() => {
         const el = div.props({ className: "popup-content" }).create([h3("Marker Position"), p("Latitude:")]);
         mk.bindPopup(el).openPopup();
@@ -62,7 +55,7 @@ async function initializeMap() {
   //   console.log("Layer: ", layer.openTooltip([0, 0]));
   // });
 
-  const c = new CustomControl({position: "topleft", }).addTo(map);
+  const c = new CustomControl({ position: "topleft" }).addTo(map);
 
   // new
   console.log("Map initialized", c);
@@ -131,6 +124,7 @@ function createDefaultTileLayer() {
     attribution: "",
     noWrap: true,
     tms: false,
+    bounds: MAP_BOUNDS,
   });
 }
 
